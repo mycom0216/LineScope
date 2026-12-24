@@ -1,0 +1,951 @@
+* {
+  box-sizing: border-box;
+}
+/* 색상·간격·고정폭 숫자 글꼴을 한곳에서 관리한다. 같은 상태는 화면마다 같은 색을 쓴다. */
+:root {
+  --bg: #f3f6f6;
+  --ink: #162e37;
+  --muted: #5c707b;
+  --line: #dee6e7;
+  --teal: #08796b;
+  --hot: #c34f2b;
+  --light: #e6f6f1;
+  --shadow: 0 2px 4px #16353704;
+  --nums: ui-monospace, Consolas, monospace;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    14px/1.55 'Segoe UI',
+    'Malgun Gothic',
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.25px;
+  word-break: keep-all;
+  font-variant-numeric: tabular-nums;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+svg {
+  display: block;
+  max-width: 100%;
+}
+button,
+input,
+textarea,
+select,
+.button {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #d6e0e1;
+  background: white;
+  padding: 9px 13px;
+  border-radius: 9px;
+  min-width: 0;
+}
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.4;
+  transition: background 0.15s;
+}
+button:hover,
+.button:hover {
+  background: #edf5f3;
+  border-color: #91bfb7;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #24b5a1;
+  outline-offset: 2px;
+}
+.primary {
+  background: #076f62;
+  color: white;
+  border-color: #076f62;
+}
+.primary:hover {
+  background: #055147;
+}
+/* 최대 폭을 제한해 큰 모니터에서도 표와 선택 행의 상세 정보를 한눈에 비교할 수 있게 한다. */
+.wrap {
+  max-width: 1344px;
+  width: 92%;
+  margin: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.head,
+.brand,
+nav,
+.origin,
+.flex,
+.title,
+.card-head,
+.actions,
+.legend {
+  display: flex;
+  align-items: center;
+}
+.head {
+  gap: 5.5%;
+  min-height: 72px;
+}
+.brand {
+  font-size: 23px;
+  letter-spacing: -1px;
+  font-weight: 750;
+  gap: 10px;
+}
+nav {
+  gap: 33px;
+}
+nav a {
+  color: var(--muted);
+  padding: 25px 2px 22px;
+  border-bottom: 3px solid transparent;
+  font-weight: 600;
+}
+nav a.current {
+  color: var(--teal);
+  border-color: var(--teal);
+}
+.origin {
+  gap: 10px;
+  margin-left: auto;
+  font-size: 12px;
+  color: #536872;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #139779;
+  display: inline-block;
+  box-shadow: 0 0 0 4px #15947614;
+}
+.divide {
+  height: 13px;
+  border-right: 1px solid #ccd8da;
+  margin: 0 3px;
+}
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(25px, 2.2vw, 32px);
+  line-height: 1.4;
+  letter-spacing: -1.25px;
+}
+h2 {
+  font-size: 17px;
+  letter-spacing: -0.6px;
+}
+h3 {
+  font-size: 14px;
+}
+p {
+  color: var(--muted);
+}
+.title,
+.card-head,
+.between {
+  justify-content: space-between;
+  gap: 12px;
+}
+.title {
+  margin: 30px 0 23px;
+}
+.title p {
+  font-size: 13px;
+  margin-top: 5px;
+}
+.actions {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.card,
+.metric {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.card {
+  padding: 22px;
+}
+/* 요약 수치 네 개의 열 폭을 맞춘다. 작은 화면에서는 아래 미디어 규칙으로 두 열로 전환한다. */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 18px;
+}
+.metric {
+  padding: 18px 21px;
+  position: relative;
+}
+.metric .ic {
+  position: absolute;
+  right: 19px;
+  top: 19px;
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 11px;
+  background: #edf2f7;
+  color: #426783;
+}
+.metric:nth-child(2) .ic {
+  background: #fff0e9;
+  color: var(--hot);
+}
+.metric:nth-child(3) .ic {
+  background: #fff6db;
+  color: #9c6a11;
+}
+.metric:nth-child(4) .ic {
+  background: var(--light);
+  color: var(--teal);
+}
+.metric .label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.metric strong {
+  font-size: 31px;
+  letter-spacing: -1.15px;
+  line-height: 1.4;
+}
+.metric small {
+  margin-left: 6px;
+  color: #627680;
+}
+.metric p,
+.fine,
+small {
+  font-size: 12px;
+  color: var(--muted);
+}
+/* 왼쪽은 가변 너비, 오른쪽은 최소 310px을 확보해 센서값과 단위를 같은 줄에 표시한다. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.15fr) minmax(310px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.stack {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.legend {
+  font-size: 12px;
+  color: var(--muted);
+  gap: 7px;
+}
+.swatch {
+  width: 10px;
+  height: 10px;
+  background: #26a18c;
+  border-radius: 3px;
+}
+.chart {
+  position: relative;
+  padding-bottom: 14px;
+}
+/* 테스트 2,000건을 50건씩 나눈 40개 열이다. 실제 수치는 JavaScript가 막대 높이로 변환한다. */
+.plot {
+  display: grid;
+  grid-template-columns: repeat(40, 1fr);
+  height: 145px;
+  gap: 4px;
+  position: relative;
+  margin: 16px 3px 0 25px;
+}
+.gridline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed #dde5e6;
+  pointer-events: none;
+}
+.gridline span {
+  position: absolute;
+  right: 101%;
+  top: -10px;
+  font: 11px var(--nums);
+  color: #667e86;
+}
+/* 막대가 짧거나 경보가 0건이어도 해당 열 전체를 클릭할 수 있도록 바깥 버튼과 안쪽 막대를 나눈다. */
+.bar {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: stretch;
+  border: 0;
+  background: none;
+  padding: 0;
+  border-radius: 4px;
+  z-index: 1;
+}
+.bar i {
+  width: 100%;
+  display: block;
+  background: #2b9b8c;
+  border-radius: 4px 4px 1px 1px;
+  min-height: 3px;
+}
+.bar.zero i {
+  background: #dbe7e6;
+}
+.bar:hover,
+.bar.sel {
+  background: #e5f3f0;
+}
+.bar.peak i {
+  background: #143e49;
+}
+.bar.sel i {
+  background: #d06438;
+}
+.bar b {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--ink);
+  font: 600 12px var(--nums);
+}
+.axis {
+  margin: 6px 0 0 25px;
+  display: flex;
+  justify-content: space-between;
+  font: 11px var(--nums);
+  color: #6a8089;
+}
+.chart-foot {
+  margin-top: 13px;
+  min-height: 30px;
+  background: #f2f7f7;
+  padding: 7px 11px;
+  border-radius: 7px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #425e66;
+  gap: 6px;
+}
+.link {
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  color: var(--teal);
+}
+.tablecard {
+  padding: 0;
+  overflow: hidden;
+}
+.tablecard > .card-head {
+  padding: 18px 21px 13px;
+}
+.tabs {
+  display: flex;
+  border-radius: 8px;
+  gap: 3px;
+  background: #f1f5f5;
+  padding: 3px;
+}
+.tabs button {
+  border: 0;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+}
+.tabs button.active {
+  color: var(--teal);
+  background: white;
+  box-shadow: 0 1px 4px #193b4620;
+}
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 21px 15px;
+}
+.filters input {
+  padding: 7px 11px;
+  font-size: 13px;
+  width: 175px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 13px;
+}
+th {
+  font-weight: 500;
+  color: var(--muted);
+  background: #f7f9fa;
+  font-size: 12px;
+}
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e7eded;
+}
+th:first-child,
+td:first-child {
+  padding-left: 21px;
+}
+th:last-child,
+td:last-child {
+  padding-right: 21px;
+}
+tr:last-child td {
+  border-bottom: 0;
+}
+tr[data-id] {
+  cursor: pointer;
+}
+tr[data-id]:hover {
+  background: #f8fbfa;
+}
+tr.active {
+  background: #eff9f6;
+  box-shadow: inset 3px 0 var(--teal);
+}
+td button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-weight: 650;
+}
+.num {
+  font-family: var(--nums);
+  letter-spacing: 0;
+}
+.unit {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.pill {
+  display: inline-block;
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  background: #eef2f4;
+  color: #536b74;
+}
+.open,
+.warn {
+  background: #ffede4;
+  color: #af421e;
+}
+.review {
+  background: #fff4d6;
+  color: #926212;
+}
+.closed,
+.ok {
+  background: #e4f7ee;
+  color: #0d6c52;
+}
+.track {
+  display: inline-block;
+  height: 6px;
+  width: 55px;
+  background: #e6eeef;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-right: 9px;
+  vertical-align: middle;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: #eb7650;
+  border-radius: 8px;
+}
+.pager {
+  border-top: 1px solid var(--line);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.pager button {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+.empty {
+  padding: 30px;
+  text-align: center;
+  color: var(--muted);
+}
+.detail {
+  padding: 0;
+  overflow: hidden;
+}
+/* 기계 그림은 내용과 독립된 배경 레이어로 배치한다. 상태는 색 이외에 텍스트로도 제공한다. */
+.banner {
+  background: linear-gradient(112deg, #122d39, #154947);
+  position: relative;
+  isolation: isolate;
+  color: white;
+  padding: 21px 22px 19px;
+  min-height: 164px;
+}
+.banner:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(#95fcea0a 1px, transparent 1px),
+    linear-gradient(90deg, #95fcea0a 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.banner > svg {
+  position: absolute;
+  right: 1%;
+  bottom: 6px;
+  width: 53%;
+  z-index: -1;
+}
+.banner h2 {
+  font-size: 23px;
+  letter-spacing: 0;
+  margin: 12px 0 1px;
+}
+.banner p,
+.banner small {
+  color: #bcd7d8;
+}
+.banner p {
+  font-size: 13px;
+}
+.banner strong {
+  display: inline-block;
+  color: #8df4cb;
+  font: 600 25px var(--nums);
+  margin-top: 11px;
+}
+.banner .pill {
+  background: #ffffff19;
+  color: white;
+}
+.inner {
+  padding: 19px 21px;
+}
+.sensors {
+  margin: 10px 0 0;
+}
+.sensor {
+  display: grid;
+  grid-template-columns: 68px 1fr 85px;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 13px;
+}
+.sensor b {
+  text-align: right;
+}
+/* 학습 중앙값은 세로선, 선택한 행의 측정값은 점으로 표시한다. 범위를 벗어난 점은 표시 영역에 고정한다. */
+.range {
+  height: 5px;
+  border-radius: 10px;
+  background: #e4edee;
+  position: relative;
+}
+.range:before,
+.range:after {
+  content: '';
+  position: absolute;
+}
+.range:before {
+  width: 1px;
+  height: 13px;
+  top: -4px;
+  left: var(--ref);
+  background: #96a5ab;
+}
+.range:after {
+  height: 9px;
+  width: 9px;
+  top: -2px;
+  left: clamp(0%, var(--v), 100%);
+  background: #098875;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+.rule {
+  border-top: 1px solid var(--line);
+  margin: 14px 0;
+}
+textarea {
+  resize: vertical;
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  min-height: 76px;
+  font-size: 13px;
+}
+.full {
+  width: 100%;
+}
+.history {
+  padding-top: 10px;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.history li {
+  margin: 0 0 13px;
+}
+details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.scroll {
+  overflow: auto;
+}
+footer.wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  padding: 26px 0;
+  font-size: 12px;
+}
+footer a:hover {
+  text-decoration: underline;
+}
+#toast {
+  display: none;
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  color: white;
+  background: #142e37;
+  box-shadow: 0 8px 35px #19323e27;
+  padding: 13px 20px;
+  border-radius: 10px;
+  max-width: 90vw;
+}
+#toast.show {
+  display: block;
+}
+.loading {
+  padding: 60px 0;
+}
+.matrix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 17px 0;
+}
+.matrix div {
+  padding: 18px;
+  border-radius: 12px;
+}
+.matrix b {
+  font-size: 30px;
+  display: block;
+}
+.card h2 + p,
+.card h3 + p {
+  margin-top: 7px;
+  font-size: 13px;
+}
+.slider {
+  display: block;
+  accent-color: var(--teal);
+  width: 100%;
+  padding: 0;
+  margin: 20px 0;
+}
+.note {
+  padding: 13px;
+  background: #f1f7f6;
+  color: #415b61;
+  border-radius: 9px;
+  font-size: 13px;
+  margin-top: 14px;
+}
+.spaced {
+  margin-top: 18px;
+}
+.form {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr 1fr;
+  margin: 17px 0;
+}
+.form label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.form input,
+.form select {
+  width: 100%;
+  margin-top: 5px;
+}
+.big {
+  font-size: 39px;
+  letter-spacing: -1px;
+}
+.drop {
+  padding: 24px;
+  background: #f6fafa;
+  text-align: center;
+  border: 1px dashed #aac7c5;
+  border-radius: 12px;
+  margin-top: 18px;
+}
+.drop input {
+  max-width: 100%;
+  padding: 7px;
+  margin: 10px 0;
+}
+#batchTable {
+  max-height: 380px;
+}
+@media (min-width: 1400px) {
+  .wrap {
+    width: 89%;
+  }
+}
+@media (max-width: 1050px) {
+  .wrap {
+    width: 95%;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 313px;
+    gap: 12px;
+  }
+  .metric {
+    padding: 16px;
+  }
+  .metric .ic {
+    right: 13px;
+    top: 13px;
+    width: 30px;
+    height: 30px;
+  }
+  .metrics,
+  .stack {
+    gap: 12px;
+  }
+  .hide-md {
+    display: none;
+  }
+  .plot {
+    gap: 2px;
+  }
+  .tabs button {
+    padding: 6px 8px;
+  }
+  .filters {
+    padding: 0 13px 12px;
+  }
+  .filters input {
+    width: 135px;
+  }
+  th,
+  td {
+    padding: 11px 8px;
+  }
+  .card:not(.tablecard, .detail) {
+    padding: 17px;
+  }
+}
+/* 좁은 기기에서는 상세 설명을 아래로 옮긴다. 표에서 생략한 센서 수치는 상세 화면에 유지한다. */
+@media (max-width: 850px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .head {
+    flex-wrap: wrap;
+    padding-top: 14px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+  }
+  nav a {
+    padding: 15px 1px 10px;
+  }
+  .wrap {
+    width: 92%;
+  }
+  .metric p {
+    display: none;
+  }
+  .metric .ic {
+    display: none;
+  }
+  .banner > svg {
+    max-width: 205px;
+  }
+  .title {
+    margin: 22px 0 17px;
+  }
+  .chart .legend {
+    display: none;
+  }
+  .title .actions {
+    flex-shrink: 0;
+  }
+  .origin {
+    font-size: 11px;
+  }
+  .detail {
+    scroll-margin: 10px;
+  }
+}
+@media (max-width: 600px) {
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+  .metric {
+    padding: 13px 14px;
+  }
+  .metric strong {
+    font-size: 25px;
+  }
+  .metric .ic {
+    display: grid;
+    width: 27px;
+    height: 27px;
+    top: 12px;
+    right: 11px;
+  }
+  .metric svg {
+    width: 16px;
+  }
+  .title {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .title .button,
+  .title button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .filters {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .filters input,
+  .tabs {
+    width: 100%;
+  }
+  .tabs button {
+    flex: auto;
+  }
+  .hide-sm {
+    display: none;
+  }
+  .plot {
+    height: 110px;
+    margin-left: 17px;
+  }
+  .bar b {
+    font-size: 10px;
+  }
+  .axis {
+    font-size: 10px;
+    margin-left: 14px;
+  }
+  .matrix div {
+    padding: 10px;
+  }
+  .track {
+    display: none;
+  }
+  .origin {
+    gap: 6px;
+  }
+  .brand {
+    font-size: 19px;
+    gap: 6px;
+  }
+  .brand svg {
+    width: 29px;
+  }
+  footer.wrap,
+  .chart-foot {
+    flex-wrap: wrap;
+  }
+  .sensor {
+    gap: 8px;
+  }
+  .drop {
+    padding: 13px;
+  }
+  .title p {
+    font-size: 12px;
+  }
+  nav {
+    gap: 22px;
+  }
+  #toast {
+    width: max-content;
+  }
+  .card-head {
+    flex-wrap: wrap;
+  }
+  .tablecard > .card-head {
+    padding: 15px;
+  }
+  .pager {
+    padding: 11px;
+  }
+  .pager button {
+    padding: 5px 9px;
+  }
+  th:first-child,
+  td:first-child {
+    padding-left: 12px;
+  }
+  th:last-child,
+  td:last-child {
+    padding-right: 12px;
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LineScope · 설비 점검</title>
+    <meta name="theme-color" content="#102c34" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <!-- 상단 메뉴는 세 화면을 페이지 이동 없이 전환한다. 현재 화면은 주소의 # 뒤에 기록된다. -->
+    <header>
+      <div class="wrap head">
+        <a class="brand" href="#board" aria-label="LineScope 홈"
+          ><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#103b3b" />
+            <path
+              d="M6 20h5l4-10 5 16 4-11 3 5h3"
+              fill="none"
+              stroke="#70f6be"
+              stroke-width="2.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            /></svg
+          >LineScope</a
+        >
+        <nav>
+          <a href="#board">점검 현황</a><a href="#model">모델 검증</a><a href="#lab">센서 분석</a>
+        </nav>
+        <div class="origin">
+          <span class="dot"></span><span id="mode">로컬 모드</span><span class="divide"></span>합성
+          데이터
+        </div>
+      </div>
+    </header>
+    <!-- 초기 로딩 안내를 두어 API가 응답하기 전 빈 흰 화면이 보이는 것을 피한다. -->
+    <main id="app" class="wrap"><p class="loading">센서 관측값을 불러오는 중입니다.</p></main>
+    <footer class="wrap">
+      LineScope 1.0 &nbsp; · &nbsp; 교육용 시뮬레이션
+      <a href="https://doi.org/10.24432/C5HS5C" rel="noreferrer" target="_blank"
+        >UCI AI4I 2020 · CC BY 4.0 ↗</a
+      >
+    </footer>
+    <!-- 화면 읽기 프로그램이 저장·충돌 결과를 읽을 수 있게 상태 영역은 항상 문서에 둔다. -->
+    <div id="toast" role="status"></div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

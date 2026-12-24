@@ -1,0 +1,25 @@
+# 실행 중 생기는 메모, 가상 환경, 패키징 임시 파일은 배포하지 않는다.
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+coverage.xml
+*.db
+*.db-*
+*.sqlite*
+.env*
+*.exe
+*.spec
+*.log
+*.zip
+build/
+dist/
+.DS_Store
+.vscode/
+.idea/
+*.key
+*.pem
+*.p12
+*.docx
+~$*

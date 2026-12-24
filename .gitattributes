@@ -1,0 +1,8 @@
+* text=auto eol=lf
+# 학습과 검증에서 원본 바이트의 SHA-256을 비교한다.
+data/ai4i2020.csv -text whitespace=cr-at-eol
+data/model.json -text
+*.png binary
+*.hwp binary
+*.pdf binary
+*.pptx binary

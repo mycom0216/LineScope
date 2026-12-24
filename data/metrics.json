@@ -1,0 +1,118 @@
+{
+  "sklearn": "1.10.0",
+  "data_sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "features": [
+    "air",
+    "process",
+    "rpm",
+    "torque",
+    "wear",
+    "gap",
+    "power",
+    "load",
+    "is_M",
+    "is_H"
+  ],
+  "positive_counts": [
+    255,
+    45,
+    39
+  ],
+  "logistic": {
+    "threshold": 0.079,
+    "validation": {
+      "tp": 30,
+      "fp": 85,
+      "tn": 1870,
+      "fn": 15,
+      "alerts": 115,
+      "n": 2000,
+      "precision": 0.2608695652173913,
+      "recall": 0.6666666666666666,
+      "f1": 0.375,
+      "f2": 0.5084745762711864
+    },
+    "test": {
+      "tp": 14,
+      "fp": 23,
+      "tn": 1938,
+      "fn": 25,
+      "alerts": 37,
+      "n": 2000,
+      "precision": 0.3783783783783784,
+      "recall": 0.358974358974359,
+      "f1": 0.3684210526315789,
+      "f2": 0.3626943005181347
+    },
+    "ap": 0.3869333170038409
+  },
+  "boost": {
+    "threshold": 0.052,
+    "validation": {
+      "tp": 36,
+      "fp": 9,
+      "tn": 1946,
+      "fn": 9,
+      "alerts": 45,
+      "n": 2000,
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8,
+      "f2": 0.8
+    },
+    "test": {
+      "tp": 29,
+      "fp": 20,
+      "tn": 1941,
+      "fn": 10,
+      "alerts": 49,
+      "n": 2000,
+      "precision": 0.5918367346938775,
+      "recall": 0.7435897435897436,
+      "f1": 0.6590909090909091,
+      "f2": 0.7073170731707317
+    },
+    "ap": 0.8187155353877911
+  },
+  "always_normal": {
+    "tp": 0,
+    "fp": 0,
+    "tn": 1961,
+    "fn": 39,
+    "alerts": 0,
+    "n": 2000,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "f2": 0.0
+  },
+  "max_export_error": 0.0,
+  "reference": {
+    "air": {
+      "min": 295.3,
+      "median": 300.4,
+      "max": 304.5
+    },
+    "process": {
+      "min": 305.7,
+      "median": 309.7,
+      "max": 313.8
+    },
+    "rpm": {
+      "min": 1168,
+      "median": 1504.0,
+      "max": 2886
+    },
+    "torque": {
+      "min": 3.8,
+      "median": 40.0,
+      "max": 76.2
+    },
+    "wear": {
+      "min": 0,
+      "median": 109.0,
+      "max": 253
+    }
+  },
+  "revision": "3d80aac5f087664d443cf67c11c97d5630748ef95466b1067388d810e6ae7263"
+}

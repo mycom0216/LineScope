@@ -1,0 +1,4 @@
+# 실행만 할 때는 학습 라이브러리 없이 FastAPI와 Uvicorn을 사용한다.
+fastapi==0.168.4
+pydantic==2.14.4
+uvicorn==0.58.0
